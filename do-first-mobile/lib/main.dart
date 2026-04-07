@@ -5,7 +5,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
-/// 🔥 ROUTE OBSERVER (WAJIB)
 final RouteObserver<ModalRoute<void>> routeObserver =
     RouteObserver<ModalRoute<void>>();
 
@@ -41,7 +40,6 @@ class DoFirstApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
 
-      /// 🔥 INI FIX NYA
       navigatorObservers: [routeObserver],
 
       home: const SplashScreen(),

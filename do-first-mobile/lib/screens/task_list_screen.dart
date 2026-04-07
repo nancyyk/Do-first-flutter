@@ -13,11 +13,10 @@ class TaskListScreen extends StatefulWidget {
   const TaskListScreen({super.key});
 
   @override
-  State<TaskListScreen> createState() => TaskListScreenState(); // 🔥 FIX
+  State<TaskListScreen> createState() => TaskListScreenState(); 
 }
 
 class TaskListScreenState extends State<TaskListScreen> {
-  // 🔥 FIX (hapus _)
   List<Task> tasks = [];
   bool loading = true;
   String searchQuery = "";
@@ -44,7 +43,7 @@ class TaskListScreenState extends State<TaskListScreen> {
     });
   }
 
-  // ❌ tidak dipakai lagi
+
   Future<void> completeTask(Task task) async {}
 
   List<Task> _processTasks(List<Task> inputTasks) {
@@ -250,7 +249,7 @@ class TaskListScreenState extends State<TaskListScreen> {
           ),
         ).then((result) {
           if (result == true) {
-            fetchTasks(); // 🔥 refresh ONLY jika task selesai
+            fetchTasks(); // 
           }
         });
       },

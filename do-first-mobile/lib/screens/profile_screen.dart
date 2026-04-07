@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
-import '../core/services/auth_service.dart'; // 🔥 TAMBAH
+import '../core/services/auth_service.dart'; 
 import 'login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -28,9 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         name = data['user']?['full_name'] ?? "User";
         email = data['user']?['email'] ?? "-";
       });
-    } catch (e) {
-      // biarin default aja kalau error
-    }
+    } catch (e) {}
   }
 
   @override
@@ -39,7 +37,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       backgroundColor: AppTheme.bgColor,
       body: Column(
         children: [
-          /// HEADER (UNGU) - TETAP
+         
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -70,8 +68,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
-
-                  /// ✅ USER INFO (DINAMIS TANPA UBAH UI)
                   Row(children: [
                     Container(
                       width: 60,
@@ -79,27 +75,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white24,
                         shape: BoxShape.circle,
-                        border:
-                            Border.all(color: Colors.white54, width: 3),
+                        border: Border.all(color: Colors.white54, width: 3),
                       ),
                       child: const Center(
-                          child:
-                              Text('👩', style: TextStyle(fontSize: 28))),
+                          child: Text('👩', style: TextStyle(fontSize: 28))),
                     ),
                     const SizedBox(width: 16),
                     Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(name, // 🔥 DINAMIS
+                          Text(name, // 
                               style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
                                   color: Colors.white)),
                           const SizedBox(height: 3),
-                          Text(email, // 🔥 DINAMIS
+                          Text(email, // 
                               style: const TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.white70)),
+                                  fontSize: 13, color: Colors.white70)),
                           const SizedBox(height: 8),
                           Row(children: [
                             _Badge(label: 'STUDENT', bg: Colors.white24),
@@ -117,13 +110,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
 
-          /// ❌ SEMUA DI BAWAH DIKOMEN (TETAP)
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: 16),
               child: Column(
                 children: [
-
                   /*
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
@@ -173,21 +164,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   */
 
                   const SizedBox(height: 20),
-
-                  /// ✅ LOGOUT (TETAP)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: GestureDetector(
                       onTap: () => Navigator.pushAndRemoveUntil(
                         context,
-                        MaterialPageRoute(
-                            builder: (_) => const LoginScreen()),
+                        MaterialPageRoute(builder: (_) => const LoginScreen()),
                         (r) => false,
                       ),
                       child: Container(
                         width: double.infinity,
-                        padding:
-                            const EdgeInsets.symmetric(vertical: 14),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
                         decoration: BoxDecoration(
                           color: const Color(0xFFFFE5E8),
                           borderRadius: BorderRadius.circular(14),
@@ -213,7 +200,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 }
 
-/// ✅ Badge tetap (dipakai di header)
 class _Badge extends StatelessWidget {
   final String label;
   final Color bg;
@@ -227,14 +213,11 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        decoration: BoxDecoration(
-            color: bg, borderRadius: BorderRadius.circular(20)),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration:
+            BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
         child: Text(label,
             style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                color: textColor)),
+                fontSize: 10, fontWeight: FontWeight.w700, color: textColor)),
       );
 }
